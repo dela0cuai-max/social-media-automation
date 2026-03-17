@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Automation Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .status-card {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            transition: border-color 0.3s;
+        }
+        
+        .status-card:hover {
+            border-color: #ffd700;
+        }
+        
+        .status-card h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .status-active {
+            background: #4caf50;
+            box-shadow: 0 0 10px #4caf50;
+        }
+        
+        .status-pending {
+            background: #ff9800;
+            box-shadow: 0 0 10px #ff9800;
+        }
+        
+        .status-inactive {
+            background: #f44336;
+            box-shadow: 0 0 10px #f44336;
+        }
+        
+        .schedule-timeline {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .schedule-timeline h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #0a0a0a;
+            border-radius: 5px;
+        }
+        
+        .timeline-time {
+            color: #ffd700;
+            font-weight: bold;
+            width: 80px;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            margin-left: 20px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background: #ffd700;
+            color: #0a0a0a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #ffed4a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #333;
+            color: #fff;
+        }
+        
+        .btn-secondary:hover {
+            background: #555;
+        }
+        
+        .next-post {
+            text-align: center;
+            background: #1a1a1a;
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .next-post h2 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        
+        .countdown {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Social Media Automation Dashboard</h1>
+        
+        <div class="next-post">
+            <h2>Următoarea Postare</h2>
+            <div class="countdown" id="countdown">Calculez...</div>
+        </div>
+        
+        <div class="status-grid">
+            <div class="status-card">
+                <h3><span class="status-indicator status-pending"></span>GitHub Actions</h3>
+                <p>Repository: dela0cuai-max/social-media-automation</p>
+                <p>Status: În așteptare push</p>
+            </div>
+            
+            <div class="status-card">
+                <h3><span class="status-indicator status-active"></span>AI Engine</h3>
+                <p>Model: Hunter Alpha (1M tokeni)</p>
+                <p>Cost: 0 RON</p>
+            </div>
+            
+            <div class="status-card">
+                <h3><span class="status-indicator status-pending"></span>Platforme</h3>
+                <p>Telegram: Neconfigurat</p>
+                <p>Discord: Neconfigurat</p>
+                <p>Late.dev: Neconfigurat</p>
+            </div>
+        </div>
+        
+        <div class="schedule-timeline">
+            <h2>📅 Program Postări</h2>
+            <div class="timeline-item">
+                <span class="timeline-time">08:00</span>
+                <div class="timeline-content">
+                    <strong>Dimineața</strong> - Conținut motivațional/educativ
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-time">17:00</span>
+                <div class="timeline-content">
+                    <strong>După-amiaza</strong> - Tutorial/Tool AI
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-time">20:00</span>
+                <div class="timeline-content">
+                    <strong>Seara</strong> - Community/Engagement
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="https://github.com/dela0cuai-max/social-media-automation" class="btn">
+                📊 GitHub Repository
+            </a>
+            <a href="ONE_CLICK_DEPLOY.sh" class="btn btn-secondary">
+                🚀 Deploy Script
+            </a>
+            <a href="CONFIGURARE_PLATFORME.md" class="btn btn-secondary">
+                🔗 Config Platforme
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        function updateCountdown() {
+            const now = new Date();
+            const romania = new Date(now.toLocaleString("en-US", {timeZone: "Europe/Bucharest"}));
+            
+            const postTimes = [8, 17, 20];
+            let nextPost = null;
+            
+            // Găsește următoarea oră de postare
+            for (let hour of postTimes) {
+                const postTime = new Date(romania);
+                postTime.setHours(hour, 0, 0, 0);
+                
+                if (postTime > romania) {
+                    nextPost = postTime;
+                    break;
+                }
+            }
+            
+            // Dacă nu mai e nicio postare azi, ia prima de mâine
+            if (!nextPost) {
+                nextPost = new Date(romania);
+                nextPost.setDate(nextPost.getDate() + 1);
+                nextPost.setHours(8, 0, 0, 0);
+            }
+            
+            // Calculează diferența
+            const diff = nextPost - romania;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            document.getElementById('countdown').textContent = 
+                `${hours} ore și ${minutes} minute (${nextPost.toLocaleTimeString('ro-RO', {hour: '2-digit', minute: '2-digit'})})`;
+        }
+        
+        // Update la fiecare minut
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+    </script>
+</body>
+</html>

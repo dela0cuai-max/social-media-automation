@@ -16,6 +16,12 @@ Sistem complet gratuit pentru postare automată pe social media folosind GitHub 
 
 ## 🛠️ Setup (30 minute)
 
+### 🎯 Quick Links:
+- 🚀 [Create GitHub Token](https://github.com/settings/tokens/new)
+- 📊 [Your Repository](https://github.com/dela0cuai-max/social-media-automation)
+- 🔑 [Add Secrets](https://github.com/dela0cuai-max/social-media-automation/settings/secrets/actions/new)
+- ⚡ [GitHub Actions](https://github.com/dela0cuai-max/social-media-automation/actions)
+
 ### 1. Fork acest repository
 
 Click pe "Fork" în GitHub pentru a avea propria copie.
