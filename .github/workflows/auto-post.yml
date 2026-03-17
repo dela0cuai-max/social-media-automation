@@ -1,0 +1,77 @@
+name: 🚀 Postare Automată Social Media
+
+on:
+  schedule:
+    # Ore România (UTC+2 vara / UTC+3 iarna)
+    - cron: '0 6 * * *'   # 08:00 România
+    - cron: '0 15 * * *'  # 17:00 România
+    - cron: '0 18 * * *'  # 20:00 România
+  
+  workflow_dispatch: # Permite rulare manuală
+    inputs:
+      test_mode:
+        description: 'Rulează în mod test (nu postează real)'
+        required: false
+        default: 'false'
+
+jobs:
+  post-social-media:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: 📥 Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: 🐍 Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    
+    - name: 📦 Install dependencies
+      run: |
+        pip install requests
+        pip install python-dateutil
+        pip install pytz
+    
+    - name: 📄 Check Google Drive for manual content
+      env:
+        GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+      run: |
+        python scripts/check_google_drive.py || echo "No Google Drive content"
+    
+    - name: 🤖 Generate content with Free AI
+      env:
+        OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      run: |
+        python scripts/generate_content.py
+    
+    - name: 📸 Generate image if needed
+      run: |
+        python scripts/generate_image.py || echo "No image needed"
+    
+    - name: 📱 Post to all platforms
+      env:
+        TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        LATE_API_KEY: ${{ secrets.LATE_API_KEY }}
+        TEST_MODE: ${{ github.event.inputs.test_mode || 'false' }}
+      run: |
+        python scripts/post_to_social.py
+    
+    - name: 📊 Update posting log
+      if: success()
+      run: |
+        echo "✅ Posted at $(date)" >> posting_log.txt
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add posting_log.txt
+        git commit -m "✅ Auto-posted at $(date)" || echo "No changes to commit"
+        git push || echo "Nothing to push"
+    
+    - name: 🚨 Notify on failure
+      if: failure()
+      run: |
+        echo "❌ Posting failed at $(date)"
+        # Poți adăuga notificare pe email/Discord aici
